@@ -44,7 +44,7 @@ F       = Framing byte denoting end of packet: 0x7E
 **Examples**
 ```
 (1) 7E 44 00 00 FF FF 00 01 00 22 00 D1 38 7E
-(2) 7E 44 00 00 FF FF 00 01 05 22 AA 01 02 03 04 05 E8 7D 5D 7E (CRC includes escaped data)
+(2) 7E 44 00 00 FF FF 00 01 05 22 AA 01 02 03 04 05 E8 7D 5D 7E (CRC with escaped byte)
 (3) 7E 44 00 00 FF FF BE EF 05 22 AA 01 02 03 04 05 53 39 7E
 ```
 ## Acknowledgements (acks)
@@ -112,6 +112,7 @@ The first byte of the packet is the packet format dispatch byte(dispatcher ID). 
 0x7E is not allowed to occur inside the frame since it marks the start and end of the frame. 0x7D is used as an escape byte and the original 0x7E is XORed with 0x20. The same applies to any 0x7D bytes inside the frame. So 0x7E and 0x7D are sent as 2 bytes. Replacements are done after the calculation of the CRC and 0x7D and 0x7E bytes in the CRC are also escaped.
 
 0x7E -> 0x7D 0x5E
+
 0x7D -> 0x7D 0x5D
 
 **Current implementations always frame a packet on both ends, but the receiver must also be able to properly receive packets, if only a single 0x7E is sent between two packets and also if an arbitrary number of 0x7E bytes are sent between packets.**
