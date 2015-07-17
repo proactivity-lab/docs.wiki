@@ -150,7 +150,7 @@ uint16_t calculateCrc(const uint8_t ptr[], uint8_t length) {
 
 # Default configuration
 
-In the default configuration PC sends acknowledged packets and waits for an acknowledgement from the device. If an acknowledgement is not received in (implementation specific?) milliseconds, the PC repeats the packet 10? times. In the default configuration the embedded device sends noackpackets.
+In the default configuration PC sends acknowledged packets and waits for an acknowledgement from the device. If an acknowledgement is not received in (implementation specific?) milliseconds, the PC repeats the packet 3? times. In the default configuration the embedded device sends noackpackets.
 
 Serial connection baud rate is 115200 and character configuration is 8N1 (8 data bits, no parity, 1 stop bit).
 
