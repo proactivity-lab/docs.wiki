@@ -1,20 +1,8 @@
 # Abstract
-This page describes the serial protocol(with possible modifications and additions) derived from the TinyOS HDLC-like protocol. There are 3 types of packets currently defined: acknowledged packets(ackpacket), acknowledgement packets(ack) and unacknowledged packets(noackpacket).
-
-# Packet format dispatch byte
-The first byte of the packet is the packet format dispatch byte(dispatcher ID). This is used to determine the contents of the packet. The most common use case is to transport (Serial)ActiveMessage packets over a serial link. ActiveMessage packets have the dispatcher ID 0. TinyOS additionally defines dispatcher identifiers 1, 2 and FF. Other values can be used to multiplex additional protocols.
-
-# Default configuration
-
-In the default configuration PC sends acknowledged packets and waits for an acknowledgement from the device. If an acknowledgement is not received in (implementation specific?) milliseconds, the PC repeats the packet 10? times.
-
-Serial connection baud rate is 115200 and character configuration is 8N1 (8 data bits, no parity, 1 stop bit).
-
-In the default configuration the embedded device sends noackpackets.
-
-The default TinyOS serial component does not implement support for receiving noack packets, which get silently dropped. (SerialForwarder support for receiving ackpackets needs to be verified).
+This page describes the serial protocol(with possible modifications and additions) derived from the TinyOS HDLC-like protocol. Most of this can be derived from TEP113(<http://www.tinyos.net/teps/doc/html/tep113.html>), however some of the information there does not reflect the actual implementation.
 
 # Packets
+There are 3 types of packets currently defined: acknowledged packets(ackpacket), acknowledgement packets(ack) and unacknowledged packets(noackpacket).
 
 ## Acknowledged packets (ackpackets)
 ### Raw data
@@ -114,12 +102,17 @@ F       = Framing byte denoting end of packet: 0x7E
 (1) 7E 45 00 FF FF 00 00 02 00 88 00 03 B2 33 7E
 ```
 
-# HDLC escaping
+# Packet format dispatch byte
+The first byte of the packet is the packet format dispatch byte(dispatcher ID). This is used to determine the contents of the packet. The most common use case is to transport (Serial)ActiveMessage packets over a serial link. ActiveMessage packets have the dispatcher ID 0. TinyOS additionally defines dispatcher identifiers 1, 2 and FF. Other values can be used to multiplex additional protocols.
+
+# HDLC framing and escaping
 
 0x7E is not allowed to occur inside the frame since it marks the start and end of the frame. 0x7D is used as an escape byte and the original 0x7E is XORed with 0x20. The same applies to any 0x7D bytes inside the frame. So 0x7E and 0x7D are sent as 2 bytes. Replacements are done after the calculation of the CRC and 0x7D and 0x7E bytes in the CRC are also escaped.
 
 0x7E -> 0x7D 0x5E
 0x7D -> 0x7D 0x5D
+
+**Current implementations always frame a packet on both ends, but the receiver must also be able to properly receive packets, if only a single 0x7E is sent between two packets and also if an arbitrary number of 0x7E bytes are sent between packets.**
 
 # CRC
 The CRC is an ITU-T G_16 CRC with the polynomial G_16(x) = x^16 + x^12 + x^5 + 1. The value is sent as Little-endian.
@@ -140,3 +133,13 @@ uint16_t calculateCrc(const uint8_t ptr[], uint8_t length) {
     return crc;
 }
 ```
+
+# Default configuration
+
+In the default configuration PC sends acknowledged packets and waits for an acknowledgement from the device. If an acknowledgement is not received in (implementation specific?) milliseconds, the PC repeats the packet 10? times. In the default configuration the embedded device sends noackpackets.
+
+Serial connection baud rate is 115200 and character configuration is 8N1 (8 data bits, no parity, 1 stop bit).
+
+The original TinyOS serial component does not implement support for receiving noackpackets, which get silently dropped(this is an unfortunate shortcoming and will hopefully get fixed at some point). It also does not support sending ackpackets.
+
+(SerialForwarder support for receiving ackpackets needs to be verified).
