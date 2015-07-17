@@ -9,7 +9,6 @@ There are 3 types of packets currently defined: acknowledged packets(ackpacket),
 ```
 __________________________________
 | | | | |                   |  | |
-| | | | |                   |  | |
 |_|_|_|_|___________________|__|_|
  F P S D      Payload        CR F
 
