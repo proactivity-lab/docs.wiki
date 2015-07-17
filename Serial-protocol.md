@@ -21,6 +21,13 @@ Payload = Data payload
 CR      = Two-byte CRC from P to end of payload (Little-endian)
 F       = Framing byte denoting end of packet: 0x7E
 ```
+**Examples**
+```
+(1) 7E 44 00 FF 9D DF 7E
+(2) 7E 44 00 0E 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F 3B 8B 7E
+(3) 7E 44 00 0E 7D 5E 7D 5E 7D 5E ED B9 7E (actual payload is 7E 7E 7E)
+(4) 7E 44 00 0E 7D 5D 7D 5E 33 62 7E (actual payload is 7D 7E)
+```
 ### Dispatcher ID=0 ActiveMessage
 ```
 ______________________________________________
@@ -79,6 +86,10 @@ D       = Packet format dispatch byte: 0x00-0xFE
 Payload = Data payload
 CR      = Two-byte CRC from P to end of payload (Little-endian)
 F       = Framing byte denoting end of packet: 0x7E
+```
+**Examples**
+```
+(1) 7E 45 80 00 01 21 19 0F 15 00 00 D6 00 00 00 1E 21 6C 7E
 ```
 ### Dispatcher ID=0 ActiveMessage
 ```
