@@ -43,7 +43,9 @@ F       = Framing byte denoting end of packet: 0x7E
 ```
 **Examples**
 ```
-(1) 7E 44 27 00 FF FF 00 00 02 00 89 03 01 1B EF 7E
+(1) 7E 44 00 00 FF FF 00 01 00 22 00 D1 38 7E
+(2) 7E 44 00 00 FF FF 00 01 05 22 AA 01 02 03 04 05 E8 7D 5D 7E (CRC includes escaped data)
+(3) 7E 44 00 00 FF FF BE EF 05 22 AA 01 02 03 04 05 53 39 7E
 ```
 ## Acknowledgements (acks)
 ```
