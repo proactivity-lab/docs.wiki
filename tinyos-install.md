@@ -24,11 +24,14 @@ sudo apt-get install nesc tinyos-tools-devel
 
 ### Install gcc for AVR:
 ```
-sudo apt-get install gcc-avr
-```
-This should automatically also install binutils-avr and avr-libc.
+sudo add-apt-repository "deb http://tinyos.stanford.edu/tinyos/dists/ubuntu/ natty main"
+sudo apt-get update
 
-The TinyProd repository also has avr-gcc-tinyos, but it seems to be a rather old version, so it is recommended to go with the version provided by Ubuntu(4.8.1 for Ubuntu 15.04). GCC releases from Atmel might also be worth a shot, because Ubuntu avr-gcc versions still miss some definitions in headers for some platforms(like the 256RFR2).
+# Install GCC for avr, but tell apt to keep current avrdude(or install mainline avrdude instead of avrdude-tinyos)
+sudo apt-get install avr-libc-tinyos-beta avrdude
+```
+
+The TinyProd repository also has avr-gcc-tinyos, but it seems to be a rather old version, so this guide installs the beta version from tinyos.standford.edu. GCC releases from Atmel might also be worth a shot, because the standford version misses some definitions in headers for some platforms(like the 256RFR2).
 
 ### Install avrdude:
 ```
