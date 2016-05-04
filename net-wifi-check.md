@@ -25,7 +25,7 @@ then
   sleep 20
   if ! is_gateway_reachable
   then
-    $LOGGER -s -p cron.error -t $SCRIPT_NAME -i "Could not reach $GATEWAY. Restarting wireless interface."
+    $LOGGER -s -p cron.error -t $SCRIPT_NAME -i "Could not reach $GATEWAY. Restarting interface $INTERFACE."
     /sbin/ifdown --force $INTERFACE
     $LOGGER -s -p cron.error -t $SCRIPT_NAME -i "ifdown of $INTERFACE returned: $?"
     sleep 5
@@ -33,7 +33,7 @@ then
     $LOGGER -s -p cron.error -t $SCRIPT_NAME -i "ifup of $INTERFACE returned: $?"
   fi
 else
-  $LOGGER -s -p cron.info -t $SCRIPT_NAME -i "Network interface operational"
+  $LOGGER -s -p cron.info -t $SCRIPT_NAME -i "Network interface $INTERFACE operational"
 fi
 ```
 
