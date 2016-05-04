@@ -33,7 +33,7 @@ then
     $LOGGER -s -p cron.error -t $SCRIPT_NAME -i "ifup of $INTERFACE returned: $?"
   fi
 else
-  $LOGGER -s -p cron.info -t $SCRIPT_NAME -i "Network interface $INTERFACE operational"
+  $LOGGER -s -p cron.info -t $SCRIPT_NAME -i "Network interface $INTERFACE operational."
 fi
 ```
 
