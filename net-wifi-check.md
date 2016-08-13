@@ -1,3 +1,8 @@
+# Get the package
+**net-check has been packaged - https://github.com/proactivity-lab/net-check**
+
+
+
 # Network connection check and recovery
 
 The following script tries to ping the specified gateway (GATEWAY variable, www.ee in the example) through the specified interface (INTERFACE variable, wlan0 in the example) and restarts the interface if the ping does not succeed. For the example, the script is configured to run every 5 minutes using a crontab. It can be useful for recovering a RaspberryPi from an error with a buggy Wifi driver or fixing network issues in general.
