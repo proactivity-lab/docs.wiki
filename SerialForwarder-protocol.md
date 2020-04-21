@@ -11,9 +11,9 @@ In the beginning of the TCP connection the server sends and also expects to rece
 
 **Handshake**
 
-|ASCII|Hex  |Description            |
-|-----|-----|-----------------------|
-|"U " |85 32|Uppercase U and a space|
+|ASCII|Dec  |Hex      |Description            |
+|-----|-----|---------|-----------------------|
+|"U " |85 32|0x55 0x20|Uppercase U and a space|
 
 ## Packet example
 The following is a 16 byte packet.
